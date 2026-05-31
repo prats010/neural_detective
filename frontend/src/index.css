@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================
+   NEURAL DETECTIVE — DARK MATTER INTELLIGENCE
+   Global Design System
+   ======================================== */
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background-color: #0a0a0f;
+    color: #e2e8f0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0a0a0f;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1e1e2e;
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #334155;
+  }
+
+  /* Selection */
+  ::selection {
+    background: rgba(0, 212, 255, 0.2);
+    color: #e2e8f0;
+  }
+}
+
+@layer components {
+
+  /* Panel base style */
+  .nd-panel {
+    @apply bg-panel border border-border;
+  }
+
+  /* Accent glow */
+  .nd-glow {
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.1),
+      0 0 40px rgba(0, 212, 255, 0.05);
+  }
+
+  .nd-glow-strong {
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.3),
+      0 0 30px rgba(0, 212, 255, 0.15),
+      0 0 60px rgba(0, 212, 255, 0.05);
+  }
+
+  /* Type badge */
+  .nd-badge {
+    @apply inline-flex items-center px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider rounded-sm;
+  }
+
+  .nd-badge-person {
+    @apply bg-node-person/15 text-node-person;
+  }
+
+  .nd-badge-skill {
+    @apply bg-node-skill/15 text-node-skill;
+  }
+
+  .nd-badge-company {
+    @apply bg-node-company/15 text-node-company;
+  }
+
+  .nd-badge-concept {
+    @apply bg-node-concept/15 text-node-concept;
+  }
+
+  .nd-badge-tool {
+    @apply bg-node-tool/15 text-node-tool;
+  }
+
+  .nd-badge-date {
+    @apply bg-white/10 text-white/60;
+  }
+
+  .nd-badge-location {
+    @apply bg-node-location/15 text-node-location;
+  }
+
+  .nd-badge-other {
+    @apply bg-node-other/15 text-node-other;
+  }
+
+  /* Input base */
+  .nd-input {
+    @apply w-full bg-bg border border-border px-3 py-2 text-text-primary font-mono text-xs placeholder:text-text-muted focus:outline-none focus:border-accent transition-colors duration-150;
+  }
+
+  /* Button base */
+  .nd-btn {
+    @apply font-mono text-xs font-medium uppercase tracking-wider px-4 py-2 transition-all duration-150 hover:brightness-110 active:scale-[0.98];
+  }
+
+  .nd-btn-primary {
+    @apply font-mono text-xs font-medium uppercase tracking-wider px-4 py-2 transition-all duration-150 hover:brightness-110 active:scale-[0.98] bg-accent/10 text-accent border border-accent/30 hover:bg-accent/20 hover:border-accent/50;
+  }
+
+  .nd-btn-ghost {
+    @apply font-mono text-xs font-medium uppercase tracking-wider px-4 py-2 transition-all duration-150 hover:brightness-110 active:scale-[0.98] bg-transparent text-text-secondary hover:text-text-primary hover:bg-white/5;
+  }
+
+  /* Scan line effect */
+  .nd-scanline::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(0, 212, 255, 0.15) 30%,
+        rgba(0, 212, 255, 0.3) 50%,
+        rgba(0, 212, 255, 0.15) 70%,
+        transparent 100%);
+    animation: scanLine 4s linear infinite;
+    pointer-events: none;
+    z-index: 50;
+  }
+
+  @keyframes scanLine {
+    0% {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+
+    5% {
+      opacity: 1;
+    }
+
+    95% {
+      opacity: 1;
+    }
+
+    100% {
+      transform: translateY(100vh);
+      opacity: 0;
+    }
+  }
+
+  /* Loading dots */
+  .nd-loading-dots span {
+    animation: typing 1.5s ease-in-out infinite;
+  }
+
+  .nd-loading-dots span:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .nd-loading-dots span:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+
+  @keyframes typing {
+
+    0%,
+    100% {
+      opacity: 0.2;
+      transform: translateY(0);
+    }
+
+    50% {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+@layer utilities {
+  .text-heading {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
